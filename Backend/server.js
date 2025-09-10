@@ -22,9 +22,12 @@ app.listen(port, async () => {
     try {
         await connection;
         console.log("Connected to DataBase")
-        console.log(`Server is Running on port : ${port}`)
+       
     } catch (error) {
         console.log("Not connected to database")
+        connection.catch(err => console.error("MongoDB connection error:", err));
+
     }
+     console.log(`Server is Running on port : ${port}`)
 
 })
